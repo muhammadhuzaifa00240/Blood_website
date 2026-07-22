@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lifeline — Give Blood, Give Life</title>
+<meta name="description" content="Lifeline blood donation network — register as a donor, request blood, and help keep hearts beating.">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="blood.css">
+</head>
+<body>
+
+<!-- ===================== LOADER ===================== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-pulse">
+    <svg viewBox="0 0 200 60" class="loader-line">
+      <polyline points="0,30 40,30 55,10 70,50 85,5 100,30 200,30" />
+    </svg>
+  </div>
+  <span class="loader-text">LIFELINE</span>
+</div>
+
+<!-- ===================== NOTIFICATION ===================== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="toast-icon">✓</span>
+  <span class="toast-message" id="toastMessage">Success</span>
+</div>
+
+<!-- ===================== HEADER / NAV ===================== -->
+<header class="site-header" id="siteHeader">
+  <nav class="navbar container">
+    <a href="#home" class="logo">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2C12 2 4 11.5 4 16.2C4 20.5 7.6 24 12 24C16.4 24 20 20.5 20 16.2C20 11.5 12 2 12 2Z"/></svg>
+      </span>
+      <span class="logo-text">Lifeline</span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#blood-groups" class="nav-link">Blood Groups</a></li>
+      <li><a href="#become-donor" class="nav-link">Become a Donor</a></li>
+      <li><a href="#request-blood" class="nav-link">Request Blood</a></li>
+      <li><a href="#success-stories" class="nav-link">Success Stories</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+
+    <a href="#become-donor" class="btn btn-primary btn-small nav-cta">Donate Now</a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1615461066841-6116e61058f4?q=80&w=1920&auto=format&fit=crop" alt="" class="hero-img">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Signature heartbeat line, runs continuously across the hero -->
+  <svg class="heartbeat-line" viewBox="0 0 1000 100" preserveAspectRatio="none">
+    <polyline class="heartbeat-path" points="0,50 150,50 190,20 220,80 250,10 280,50 1000,50" />
+  </svg>
+
+  <div class="hero-content container">
+    <p class="eyebrow reveal">EVERY 2 SECONDS, SOMEONE NEEDS BLOOD</p>
+    <h1 class="hero-title reveal">Donate Blood,<br><span class="italic">Save Lives</span></h1>
+    <p class="hero-desc reveal">One donation can save up to three lives. Join a community of donors whose heartbeat keeps someone else's going — it takes fifteen minutes, and it lasts a lifetime.</p>
+    <div class="hero-actions reveal">
+      <a href="#become-donor" class="btn btn-primary ripple">Donate Now</a>
+      <a href="#blood-groups" class="btn btn-outline ripple">Find Donors</a>
+    </div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll down">
+    <span></span>
+  </a>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="about section" id="about">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">OUR MISSION</p>
+      <h2 class="section-title reveal">A drop from you.<br>A lifetime for them.</h2>
+      <p class="section-desc reveal">Lifeline connects willing donors with patients, hospitals, and blood banks in real time. We believe no one should lose a life waiting for blood that someone else could have given.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 21C7 16.5 3 12.6 3 8.5C3 5.5 5.4 3 8.5 3C10.2 3 11.7 3.8 12.6 5.1C13.5 3.8 15 3 16.7 3C19.8 3 22.2 5.5 22.2 8.5C22.2 12.6 18.2 16.5 12 21Z"/></svg>
+        </div>
+        <h3>Every Drop Counts</h3>
+        <p>A single donation of blood can be separated into red cells, plasma, and platelets — helping up to three different patients.</p>
+      </div>
+
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2L4 6V11C4 16 7.4 20.7 12 22C16.6 20.7 20 16 20 11V6L12 2Z"/></svg>
+        </div>
+        <h3>Safe & Screened</h3>
+        <p>Every unit is tested and screened to the highest medical standards, protecting both donor and recipient.</p>
+      </div>
+
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 21S3 14.5 3 8.7C3 5.5 5.5 3 8.6 3C10.3 3 11.8 3.8 12 5C12.2 3.8 13.7 3 15.4 3C18.5 3 21 5.5 21 8.7C21 14.5 12 21 12 21Z"/></svg>
+        </div>
+        <h3>Free Health Check</h3>
+        <p>Donors receive a complimentary mini health screening — pulse, pressure, hemoglobin — with every visit.</p>
+      </div>
+
+      <div class="about-card reveal">
+        <div class="about-icon">
+          <svg viewBox="0 0 24 24" width="30" height="30"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.8L5.8 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+        </div>
+        <h3>Give Back</h3>
+        <p>Regular donors report a lasting sense of purpose — and lower long-term cardiovascular risk, studies show.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BLOOD GROUPS ===================== -->
+<section class="blood-groups section section-dark" id="blood-groups">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow eyebrow-light reveal">KNOW YOUR TYPE</p>
+      <h2 class="section-title title-light reveal">Current Blood Availability</h2>
+      <p class="section-desc desc-light reveal">Live status across our partner blood banks. Tap donate to give the type that's needed most.</p>
+    </div>
+
+    <div class="bg-grid" id="bloodGrid">
+      <!-- Cards injected by JS from data, see script.js -->
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats section" id="stats">
+  <div class="container stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="18400">0</span>
+      <span class="stat-label">Total Donors</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="6250">0</span>
+      <span class="stat-label">Blood Requests Met</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="24700">0</span>
+      <span class="stat-label">Lives Saved</span>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-number" data-target="312">0</span>
+      <span class="stat-label">Hospitals Connected</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BECOME A DONOR ===================== -->
+<section class="donor-section section" id="become-donor">
+  <div class="container split">
+    <div class="split-copy reveal">
+      <p class="eyebrow">JOIN THE NETWORK</p>
+      <h2 class="section-title">Become a Donor</h2>
+      <p class="section-desc">Register once. Get matched whenever your blood type is needed nearby. You can update or pause your availability any time.</p>
+      <ul class="check-list">
+        <li>Takes less than 2 minutes to register</li>
+        <li>We notify you only when there's a real need</li>
+        <li>Your details are never shared without consent</li>
+      </ul>
+    </div>
+
+    <form class="form-card reveal" id="donorForm" novalidate>
+      <h3 class="form-title">Donor Registration</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donorName">Full Name</label>
+          <input type="text" id="donorName" name="donorName" placeholder="Jane Doe">
+          <span class="form-error" id="err-donorName"></span>
+        </div>
+        <div class="form-group">
+          <label for="donorEmail">Email</label>
+          <input type="email" id="donorEmail" name="donorEmail" placeholder="jane@email.com">
+          <span class="form-error" id="err-donorEmail"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donorPhone">Phone Number</label>
+          <input type="tel" id="donorPhone" name="donorPhone" placeholder="+1 555 000 0000">
+          <span class="form-error" id="err-donorPhone"></span>
+        </div>
+        <div class="form-group">
+          <label for="donorAge">Age</label>
+          <input type="number" id="donorAge" name="donorAge" placeholder="18 - 65">
+          <span class="form-error" id="err-donorAge"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donorGender">Gender</label>
+          <select id="donorGender" name="donorGender">
+            <option value="">Select gender</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="other">Other</option>
+          </select>
+          <span class="form-error" id="err-donorGender"></span>
+        </div>
+        <div class="form-group">
+          <label for="donorBloodGroup">Blood Group</label>
+          <select id="donorBloodGroup" name="donorBloodGroup">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+          <span class="form-error" id="err-donorBloodGroup"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="donorCity">City</label>
+          <input type="text" id="donorCity" name="donorCity" placeholder="Your city">
+          <span class="form-error" id="err-donorCity"></span>
+        </div>
+        <div class="form-group">
+          <label for="donorLastDonation">Last Donation Date</label>
+          <input type="date" id="donorLastDonation" name="donorLastDonation">
+          <span class="form-error" id="err-donorLastDonation"></span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full ripple">Register as Donor</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===================== BLOOD REQUEST ===================== -->
+<section class="request-section section section-dark" id="request-blood">
+  <div class="container split split-reverse">
+    <form class="form-card reveal" id="requestForm" novalidate>
+      <h3 class="form-title">Request Blood</h3>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="patientName">Patient Name</label>
+          <input type="text" id="patientName" name="patientName" placeholder="Patient's full name">
+          <span class="form-error" id="err-patientName"></span>
+        </div>
+        <div class="form-group">
+          <label for="hospitalName">Hospital Name</label>
+          <input type="text" id="hospitalName" name="hospitalName" placeholder="Hospital name">
+          <span class="form-error" id="err-hospitalName"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="requestBloodGroup">Blood Group Needed</label>
+          <select id="requestBloodGroup" name="requestBloodGroup">
+            <option value="">Select blood group</option>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+          </select>
+          <span class="form-error" id="err-requestBloodGroup"></span>
+        </div>
+        <div class="form-group">
+          <label for="unitsRequired">Units Required</label>
+          <input type="number" id="unitsRequired" name="unitsRequired" placeholder="e.g. 2" min="1">
+          <span class="form-error" id="err-unitsRequired"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="requestContact">Contact Number</label>
+          <input type="tel" id="requestContact" name="requestContact" placeholder="+1 555 000 0000">
+          <span class="form-error" id="err-requestContact"></span>
+        </div>
+        <div class="form-group">
+          <label for="requestCity">City</label>
+          <input type="text" id="requestCity" name="requestCity" placeholder="City">
+          <span class="form-error" id="err-requestCity"></span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="urgencyLevel">Urgency Level</label>
+        <select id="urgencyLevel" name="urgencyLevel">
+          <option value="">Select urgency</option>
+          <option value="critical">Critical — within hours</option>
+          <option value="urgent">Urgent — within 24 hours</option>
+          <option value="standard">Standard — within a week</option>
+        </select>
+        <span class="form-error" id="err-urgencyLevel"></span>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-full ripple">Submit Request</button>
+    </form>
+
+    <div class="split-copy reveal">
+      <p class="eyebrow eyebrow-light">NEED BLOOD URGENTLY?</p>
+      <h2 class="section-title title-light">Request Blood</h2>
+      <p class="section-desc desc-light">Submit a request and we'll alert matching, nearby donors within minutes. For critical emergencies, please also contact your hospital's blood bank directly.</p>
+      <div class="emergency-box">
+        <span class="emergency-label">24/7 Emergency Hotline</span>
+        <span class="emergency-number">+1 (800) 555-0199</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUCCESS STORIES ===================== -->
+<section class="stories section" id="success-stories">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow reveal">REAL STORIES</p>
+      <h2 class="section-title reveal">Heartbeats We Helped Continue</h2>
+    </div>
+
+    <div class="slider" id="slider">
+      <div class="slider-track" id="sliderTrack">
+        <!-- slides injected by JS -->
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevSlide" aria-label="Previous story">&larr;</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="nextSlide" aria-label="Next story">&rarr;</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="faq section" id="faq">
+  <div class="container faq-wrap">
+    <div class="section-head faq-head">
+      <p class="eyebrow reveal">GOOD TO KNOW</p>
+      <h2 class="section-title reveal">Frequently Asked Questions</h2>
+    </div>
+
+    <div class="accordion reveal" id="accordion">
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span>Who can donate blood?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <p>Most healthy adults aged 18–65, weighing over 50kg, can donate. A quick screening on the day confirms your eligibility, including hemoglobin and blood pressure checks.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span>How often can I donate?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <p>Whole blood donors can typically give every 56 days (about 8 weeks), allowing your body time to fully replenish red blood cells.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span>Is blood donation safe?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <p>Yes. All equipment is sterile and used only once. The process is supervised by trained professionals and takes about 10–15 minutes for the actual draw.</p>
+        </div>
+      </div>
+      <div class="accordion-item">
+        <button class="accordion-trigger" aria-expanded="false">
+          <span>What should I eat before donating?</span>
+          <span class="accordion-icon">+</span>
+        </button>
+        <div class="accordion-panel">
+          <p>Eat an iron-rich meal and stay hydrated in the 24 hours before donating. Avoid fatty foods right before, and don't donate on an empty stomach.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="contact section section-dark" id="contact">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow eyebrow-light reveal">GET IN TOUCH</p>
+      <h2 class="section-title title-light reveal">Contact Us</h2>
+    </div>
+
+    <div class="contact-grid">
+      <form class="form-card reveal" id="contactForm" novalidate>
+        <h3 class="form-title">Send a Message</h3>
+        <div class="form-group">
+          <label for="contactName">Full Name</label>
+          <input type="text" id="contactName" name="contactName" placeholder="Your name">
+          <span class="form-error" id="err-contactName"></span>
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">Email</label>
+          <input type="email" id="contactEmail" name="contactEmail" placeholder="you@email.com">
+          <span class="form-error" id="err-contactEmail"></span>
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="contactMessage" rows="4" placeholder="How can we help?"></textarea>
+          <span class="form-error" id="err-contactMessage"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full ripple">Send Message</button>
+      </form>
+
+      <div class="contact-info reveal">
+        <div class="map-placeholder">
+          <svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2C8.1 2 5 5.1 5 9C5 14.2 12 22 12 22C12 22 19 14.2 19 9C19 5.1 15.9 2 12 2ZM12 11.5C10.6 11.5 9.5 10.4 9.5 9C9.5 7.6 10.6 6.5 12 6.5C13.4 6.5 14.5 7.6 14.5 9C14.5 10.4 13.4 11.5 12 11.5Z"/></svg>
+          <span>Interactive map placeholder</span>
+        </div>
+
+        <div class="info-block">
+          <h4>Address</h4>
+          <p>221 Riverside Avenue, Suite 4B, Rawalpindi, Punjab</p>
+        </div>
+        <div class="info-block">
+          <h4>Phone</h4>
+          <p>+1 (800) 555-0199</p>
+        </div>
+        <div class="info-block">
+          <h4>Email</h4>
+          <p>hello@lifeline.org</p>
+        </div>
+
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook" class="social-icon">f</a>
+          <a href="#" aria-label="Twitter" class="social-icon">x</a>
+          <a href="#" aria-label="Instagram" class="social-icon">ig</a>
+          <a href="#" aria-label="LinkedIn" class="social-icon">in</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 2C12 2 4 11.5 4 16.2C4 20.5 7.6 24 12 24C16.4 24 20 20.5 20 16.2C20 11.5 12 2 12 2Z"/></svg>
+        </span>
+        <span class="logo-text">Lifeline</span>
+      </a>
+      <p>A network of donors, hospitals, and volunteers working together — one pulse at a time.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#become-donor">Become a Donor</a></li>
+        <li><a href="#request-blood">Request Blood</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Blood Drives</a></li>
+        <li><a href="#">Emergency Requests</a></li>
+        <li><a href="#">Hospital Partnerships</a></li>
+        <li><a href="#">Volunteer Program</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Blood Groups</h4>
+      <ul class="footer-groups">
+        <li>A+</li><li>A-</li><li>B+</li><li>B-</li>
+        <li>AB+</li><li>AB-</li><li>O+</li><li>O-</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>221 Riverside Avenue, Rawalpindi</li>
+        <li>+1 (800) 555-0199</li>
+        <li>hello@lifeline.org</li>
+      </ul>
+      <div class="social-icons">
+        <a href="#" aria-label="Facebook" class="social-icon">f</a>
+        <a href="#" aria-label="Twitter" class="social-icon">x</a>
+        <a href="#" aria-label="Instagram" class="social-icon">ig</a>
+        <a href="#" aria-label="LinkedIn" class="social-icon">in</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; <span id="year"></span> Lifeline Blood Donation Network. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="blood.js"></script>
+</body>
+</html>
+
